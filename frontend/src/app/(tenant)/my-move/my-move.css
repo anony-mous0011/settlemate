@@ -1,0 +1,729 @@
+/* ==========================================================================
+   SettleMate My Move Blueprint & Relocation Command Center Stylesheet
+   Ivory canvas, 1px low-contrast hairlines, Source Serif 4 + Inter.
+   Zero drop shadows, zero gradients.
+   ========================================================================== */
+
+.mymove-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  max-width: 1140px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   1. Hero Header & Vital Metric Cards
+   -------------------------------------------------------------------------- */
+.mymove-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mymove-hero-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 1.5rem;
+}
+
+.mymove-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.375rem;
+}
+
+.mymove-title {
+  font-family: var(--font-display);
+  font-size: 2.125rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+.mymove-subtitle {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  max-width: 620px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Progress Readiness Widget */
+.mymove-progress-badge {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.mymove-progress-num {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.mymove-progress-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.mymove-progress-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.mymove-progress-sub {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+.mymove-progress-bar-wrap {
+  width: 100%;
+  height: 6px;
+  background-color: var(--ivory);
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 0.25rem;
+}
+
+.mymove-progress-bar-fill {
+  height: 100%;
+  background-color: var(--navy);
+  transition: width 0.3s ease;
+}
+
+/* 4 Vital Metric Strip */
+.mymove-vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.mymove-vital-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.125rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mymove-vital-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.mymove-vital-value {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mymove-vital-hint {
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   2. Main Two-Column Structure
+   -------------------------------------------------------------------------- */
+.mymove-content-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.mymove-main-col,
+.mymove-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* Card Foundation */
+.mymove-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mymove-card-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mymove-card-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0;
+}
+
+.mymove-card-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   3. Pipeline Stages
+   -------------------------------------------------------------------------- */
+.mymove-pipeline-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  position: relative;
+}
+
+.mymove-pipeline-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background-color: #faf9f6;
+  transition: all 0.15s ease;
+}
+
+.mymove-pipeline-step.completed {
+  border-left: 3px solid #10b981;
+}
+
+.mymove-pipeline-step.active {
+  background-color: #ffffff;
+  border: 1.5px solid var(--navy);
+  border-left: 3.5px solid var(--navy);
+}
+
+.mymove-pipeline-step.upcoming {
+  opacity: 0.75;
+}
+
+.mymove-step-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--navy);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.mymove-pipeline-step.completed .mymove-step-badge {
+  background-color: #10b981;
+}
+
+.mymove-pipeline-step.upcoming .mymove-step-badge {
+  background-color: #cbd5e1;
+  color: #475569;
+}
+
+.mymove-step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.mymove-step-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mymove-step-desc {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.mymove-status-tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.125rem 0.5rem;
+  border-radius: 3px;
+}
+
+.mymove-status-tag.done {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.mymove-status-tag.current {
+  background-color: #eff6ff;
+  color: var(--navy);
+  border: 1px solid #bfdbfe;
+}
+
+.mymove-status-tag.upcoming {
+  background-color: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Relocation Checklist
+   -------------------------------------------------------------------------- */
+.mymove-checklist-counter {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--navy);
+  background-color: #faf9f6;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.375rem 0.75rem;
+  white-space: nowrap;
+}
+
+.mymove-tabs-row {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 0.75rem;
+  overflow-x: auto;
+}
+
+.mymove-tab-btn {
+  background: none;
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.mymove-tab-btn:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.mymove-tab-btn.active {
+  background-color: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.mymove-tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.mymove-task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  background-color: #faf9f6;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mymove-task-row:hover {
+  background-color: #ffffff;
+  border-color: var(--border);
+}
+
+.mymove-task-row.completed {
+  opacity: 0.7;
+  background-color: #ffffff;
+}
+
+.mymove-task-row.completed .mymove-task-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.mymove-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.125rem;
+  cursor: pointer;
+  accent-color: var(--navy);
+  flex-shrink: 0;
+}
+
+.mymove-task-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.mymove-task-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.35;
+}
+
+.mymove-task-desc {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.mymove-task-badge {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: 0.125rem 0.5rem;
+  border-radius: 3px;
+  white-space: nowrap;
+  align-self: flex-start;
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
+}
+
+.mymove-add-task-form {
+  display: flex;
+  gap: 0.625rem;
+  padding-top: 0.5rem;
+}
+
+.mymove-add-task-input {
+  flex: 1;
+  background-color: #faf9f6;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.8125rem;
+  color: var(--navy);
+  outline: none;
+}
+
+.mymove-add-task-input:focus {
+  border-color: var(--navy);
+  background-color: #ffffff;
+}
+
+.mymove-add-task-btn {
+  background-color: var(--navy);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.mymove-add-task-btn:hover {
+  background-color: var(--navy-soft);
+}
+
+/* --------------------------------------------------------------------------
+   5. Right Column Widgets (Partner, Split Calc, Preferences)
+   -------------------------------------------------------------------------- */
+
+/* Partner Card */
+.mymove-partner-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  background-color: #faf9f6;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 1.125rem 1.25rem;
+}
+
+.mymove-partner-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mymove-partner-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--navy);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.mymove-partner-name {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0;
+}
+
+.mymove-partner-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.mymove-partner-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.mymove-pill {
+  font-size: 0.6875rem;
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  color: var(--navy);
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+}
+
+.mymove-partner-actions {
+  display: flex;
+  gap: 0.625rem;
+  margin-top: 0.25rem;
+}
+
+.mymove-btn {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.mymove-btn.primary {
+  background-color: var(--navy);
+  color: #ffffff;
+  border: 1px solid var(--navy);
+}
+
+.mymove-btn.primary:hover {
+  background-color: var(--navy-soft);
+}
+
+.mymove-btn.secondary {
+  background-color: #ffffff;
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+.mymove-btn.secondary:hover {
+  border-color: var(--navy);
+}
+
+.mymove-partner-empty {
+  padding: 1.25rem;
+  background-color: #faf9f6;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+/* Cost Split Calculator */
+.mymove-calc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.mymove-calc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.mymove-calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mymove-calc-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.mymove-calc-input,
+.mymove-calc-select {
+  background-color: #faf9f6;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.5625rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--navy);
+  outline: none;
+}
+
+.mymove-calc-input:focus,
+.mymove-calc-select:focus {
+  border-color: var(--navy);
+  background-color: #ffffff;
+}
+
+.mymove-calc-results {
+  background-color: #faf9f6;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.875rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.mymove-calc-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.mymove-calc-line.total {
+  border-top: 1px solid var(--border-light);
+  padding-top: 0.5rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.mymove-calc-line.deposit {
+  font-size: 0.75rem;
+  border-top: 1px dashed var(--border-light);
+  padding-top: 0.375rem;
+}
+
+.mymove-calc-val {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.mymove-calc-val-highlight {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* Preferences Summary */
+.mymove-prefs-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  background-color: #faf9f6;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.125rem;
+}
+
+.mymove-pref-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.mymove-pref-key {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.mymove-pref-val {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.mymove-edit-prefs-btn {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: underline;
+  text-align: center;
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adaptations
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .mymove-vitals-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mymove-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mymove-hero-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 600px) {
+  .mymove-vitals-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,300 @@
+/* ==========================================================================
+   SettleMate Get-Started Page Stylesheet
+   Minimal, premium, Source Serif 4 + Inter typography.
+   Single ivory canvas, 1px low-contrast hairlines.
+   ========================================================================== */
+
+.get-started-page {
+  min-height: 100vh;
+  background-color: var(--ivory);
+  display: flex;
+  flex-direction: column;
+}
+
+.get-started-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--ivory);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.get-started-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.get-started-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.get-started-logo-img {
+  width: 32px;
+  height: auto;
+  object-fit: contain;
+}
+
+.get-started-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: normal;
+}
+
+.get-started-brand-dot {
+  color: var(--accent);
+}
+
+.get-started-header-link {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.get-started-header-link strong {
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.get-started-header-link:hover strong {
+  text-decoration: underline;
+}
+
+/* Container */
+.get-started-main {
+  flex: 1;
+  padding: 4.5rem 0 5rem;
+}
+
+.get-started-intro {
+  margin-bottom: 3rem;
+  max-width: 640px;
+}
+
+.get-started-back-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: none;
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  transition: opacity 0.15s ease;
+}
+
+.get-started-back-link:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+.get-started-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-subtle);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.get-started-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.2;
+  letter-spacing: normal;
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
+
+.get-started-subtitle {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Cards Grid */
+.get-started-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .get-started-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.role-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s ease;
+}
+
+.role-card:hover {
+  border-color: var(--navy);
+}
+
+.role-card.is-active {
+  border-color: var(--navy);
+}
+
+.role-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.role-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+}
+
+.role-badge.owner-badge {
+  color: #065f46;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+}
+
+.role-badge.broker-badge {
+  color: var(--navy);
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+}
+
+.role-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+}
+
+.role-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: normal;
+  margin-bottom: 0.625rem;
+  text-align: left;
+}
+
+.role-desc {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.role-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-bottom: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.role-perk-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--navy);
+  font-weight: 400;
+}
+
+.role-perk-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.role-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.role-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background-color: var(--navy);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  border: 1px solid var(--navy);
+  transition: background-color 0.15s ease;
+  width: 100%;
+}
+
+.role-btn-primary:hover {
+  background-color: var(--navy-soft);
+}
+
+.role-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background-color: #ffffff;
+  color: var(--navy);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  transition: all 0.15s ease;
+  width: 100%;
+}
+
+.role-btn-secondary:hover {
+  border-color: var(--navy);
+}
+
+.get-started-loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--text-muted);
+}

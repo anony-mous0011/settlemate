@@ -1,0 +1,200 @@
+/* ==========================================================================
+   SettleMate Connections Hub Stylesheet
+   Minimal architectural ivory canvas, 1px hairlines, Source Serif 4 + Inter.
+   Zero drop shadows, zero gradients.
+   ========================================================================== */
+
+.conn-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 2.5rem 0 5rem;
+}
+
+.conn-header-area {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.conn-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 0.5rem;
+}
+
+.conn-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.conn-sections-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.conn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.conn-group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 0.75rem;
+}
+
+.conn-group-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0;
+}
+
+.conn-group-count {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.conn-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.25rem;
+}
+
+.conn-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.conn-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.conn-card-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--navy);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.conn-card-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.conn-card-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.conn-card-occ {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.conn-card-meta {
+  font-size: 0.8125rem;
+  color: var(--navy);
+  line-height: 1.4;
+}
+
+.conn-card-note {
+  font-size: 0.8125rem;
+  color: var(--navy);
+  background-color: rgba(23, 37, 65, 0.03);
+  border-left: 2px solid var(--navy);
+  padding: 0.5rem 0.75rem;
+  font-style: italic;
+  margin: 0;
+}
+
+.conn-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.conn-btn-primary {
+  background-color: var(--navy);
+  color: #ffffff;
+  border: 1px solid var(--navy);
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  transition: background-color 0.15s ease;
+}
+
+.conn-btn-primary:hover {
+  background-color: var(--navy-soft);
+}
+
+.conn-btn-secondary {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.875rem;
+  font-size: 0.8125rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.conn-btn-secondary:hover {
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.conn-link-view {
+  font-size: 0.8125rem;
+  color: var(--navy);
+  text-decoration: underline;
+  margin-left: auto;
+}
+
+.conn-empty-note {
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}

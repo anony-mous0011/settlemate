@@ -1,0 +1,34 @@
+# ---- Secrets & local config (never commit) ----
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env.local
+
+# ---- Databases & private user data (never commit) ----
+*.db
+*.db-journal
+*.db.backup
+*.db.before-*
+backend/private_uploads/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# ---- Node / Next.js ----
+node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

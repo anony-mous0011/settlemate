@@ -1,0 +1,460 @@
+/* ==========================================================================
+   SettleMate People & Profile View Stylesheet
+   Minimal architectural ivory canvas, 1px hairlines, Source Serif 4 + Inter.
+   Zero drop shadows, zero gradients.
+   ========================================================================== */
+
+.people-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 2rem 0 5rem;
+}
+
+.people-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--navy);
+  text-decoration: underline;
+  margin-bottom: 2rem;
+  font-weight: 500;
+  transition: opacity 0.15s ease;
+}
+
+.people-back-link:hover {
+  opacity: 0.8;
+}
+
+/* Incoming Connection Alert Banner on People page */
+.people-incoming-alert-banner {
+  background-color: #ffffff;
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.people-incoming-alert-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.people-incoming-alert-dot {
+  color: var(--accent);
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.people-incoming-alert-title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--navy);
+  display: block;
+}
+
+.people-incoming-alert-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0;
+  line-height: 1.4;
+}
+
+.people-incoming-alert-btn {
+  background-color: var(--navy);
+  color: #ffffff;
+  border: 1px solid var(--navy);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.people-incoming-alert-btn:hover {
+  background-color: var(--navy-soft);
+}
+
+@media (max-width: 768px) {
+  .people-incoming-alert-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Person Header */
+.people-header-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 2.5rem;
+}
+
+.people-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.people-avatar-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--navy);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.people-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.people-identity-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.people-name-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: normal;
+  margin: 0;
+}
+
+.people-occ-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.people-tags-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.people-meta-tag {
+  font-size: 0.8125rem;
+  color: var(--navy);
+  background-color: rgba(23, 37, 65, 0.05);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Two Column Layout */
+.people-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: start;
+}
+
+/* Profile Details Column */
+.people-details-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.people-section {
+  padding-top: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.people-section:first-of-type {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.people-section-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+}
+
+.people-section-num {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.people-section-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0;
+}
+
+.people-bio-text {
+  font-size: 0.9375rem;
+  color: var(--navy);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.people-data-table {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-light);
+}
+
+.people-data-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-light);
+  gap: 1rem;
+}
+
+.people-data-label {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  min-width: 140px;
+}
+
+.people-data-val {
+  font-size: 0.875rem;
+  color: var(--navy);
+  font-weight: 500;
+  text-align: right;
+}
+
+.people-chips-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.people-chip-item {
+  font-size: 0.8125rem;
+  color: var(--navy);
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  padding: 0.375rem 0.6875rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Right Column: Sticky Action Card */
+.people-action-column {
+  position: sticky;
+  top: 86px;
+}
+
+.people-action-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.people-consent-banner {
+  background-color: rgba(23, 37, 65, 0.03);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.people-consent-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.people-consent-desc {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.people-action-title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0;
+}
+
+.people-action-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.people-note-textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 0.75rem;
+  font-size: 0.84375rem;
+  font-family: var(--font-body);
+  color: var(--navy);
+  background: #ffffff;
+  outline: none;
+  min-height: 70px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.people-note-textarea:focus {
+  border-color: var(--navy);
+}
+
+.people-primary-btn {
+  background-color: var(--navy);
+  color: #ffffff;
+  border: 1px solid var(--navy);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  display: inline-block;
+  transition: background-color 0.15s ease;
+}
+
+.people-primary-btn:hover {
+  background-color: var(--navy-soft);
+}
+
+.people-secondary-btn {
+  background-color: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 0.625rem 1rem;
+  font-size: 0.84375rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+.people-secondary-btn:hover {
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+/* Status States */
+.people-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.people-status-pill.pending {
+  background-color: rgba(23, 37, 65, 0.06);
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+
+.people-status-pill.connected {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.people-incoming-note-box {
+  background-color: rgba(23, 37, 65, 0.03);
+  border-left: 2px solid var(--navy);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.8125rem;
+  color: var(--navy);
+  font-style: italic;
+}
+
+/* Movers List View (if no id selected) */
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.people-list-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.people-list-card:hover {
+  border-color: var(--navy);
+}
+
+@media (max-width: 860px) {
+  .people-layout-grid {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2rem;
+  }
+
+  .people-action-column {
+    position: static;
+  }
+
+  .people-header-card {
+    flex-direction: column;
+  }
+}

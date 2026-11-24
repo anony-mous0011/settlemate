@@ -1,0 +1,902 @@
+/* ==========================================================================
+   SettleMate Landing Page Stylesheet - Ultra-Minimal Edition
+   Source Serif 4 (600, normal tracking) + Inter (400/500)
+   Generous whitespace, quiet hairlines, decluttered typography.
+   ========================================================================== */
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--ivory);
+}
+
+/* 72px desktop vertical padding, 48px mobile, 1px low-contrast hairlines */
+.landing-section {
+  padding: 5rem 0; /* 80px */
+  border-bottom: 1px solid var(--border-light);
+  scroll-margin-top: 68px;
+  background-color: transparent;
+}
+
+.section-header {
+  margin-bottom: 2.75rem;
+  max-width: 680px;
+}
+
+/* 36-44px section headings */
+.section-title {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+  letter-spacing: normal;
+}
+
+.section-subtext {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  padding: 0.375rem;
+  cursor: pointer;
+  color: var(--navy);
+  margin-left: auto;
+}
+
+.mobile-nav-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border-light);
+  background-color: var(--ivory);
+}
+
+.mobile-nav-link {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: none;
+  padding: 0.375rem 0;
+}
+
+/* ==========================================================================
+   1. Hero Section (Compact & Minimal)
+   ========================================================================== */
+
+.hero-section {
+  padding: 3.5rem 0 4.5rem;
+  border-bottom: 1px solid var(--border-light);
+  scroll-margin-top: 68px;
+}
+
+.hero-header {
+  margin-bottom: 2.25rem;
+  max-width: 820px;
+}
+
+.hero-heading {
+  font-size: clamp(3.25rem, 4.8vw, 4.25rem);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: normal;
+  margin-bottom: 0.875rem;
+  color: var(--navy);
+}
+
+.hero-highlight {
+  color: var(--accent);
+}
+
+.hero-subtext {
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+/* Left Card: Compact Move Form */
+.hero-move-form {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero-form-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: normal;
+}
+
+.hero-form-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-full);
+}
+
+.hero-form-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.hero-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hero-field-full {
+  grid-column: 1 / -1;
+}
+
+.hero-field-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.hero-select,
+.hero-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 0.85rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--text);
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.hero-select:focus,
+.hero-input:focus {
+  border-color: var(--navy);
+}
+
+.hero-form-submit-row {
+  margin-top: auto;
+  padding-top: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.public-hero-btn-primary {
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  background-color: var(--navy);
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  transition: background-color 0.15s ease;
+}
+
+.public-hero-btn-primary:hover {
+  background-color: var(--navy-soft);
+}
+
+.hero-owner-link-wrapper {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.public-hero-quiet-link {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.public-hero-quiet-link:hover {
+  color: var(--accent);
+}
+
+/* Right Card: Realistic Compact Product Interface Preview */
+.public-preview-shell {
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.preview-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 0.75rem;
+}
+
+.preview-destination-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.preview-target-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.preview-section-tag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+}
+
+.preview-tag-detail {
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text-muted);
+}
+
+.preview-cards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.preview-person-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-light);
+}
+
+.preview-person-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.preview-person-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--navy);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.preview-person-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.preview-person-detail {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.preview-compat-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.preview-property-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-light);
+}
+
+.preview-property-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--border-light);
+}
+
+.preview-property-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.preview-property-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.preview-property-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.preview-property-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.preview-split-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+.preview-footer-note {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding: 0.65rem 0 0;
+  border-top: 1px solid var(--border-light);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   2. Ultra-Minimal Matching Logic Section
+   Clean columns, no stacked duplicate subheads, spacious 4-item tables
+   ========================================================================== */
+
+.matching-tiers-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  padding-bottom: 3rem;
+}
+
+.matching-tier-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.matching-tier-col:first-child {
+  border-right: 1px solid var(--border-light);
+  padding-right: 4rem;
+}
+
+.tier-col-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--navy);
+}
+
+.tier-col-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem; /* 22px */
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: normal;
+}
+
+.tier-col-badge {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-subtle);
+}
+
+.tier-table-plain {
+  display: flex;
+  flex-direction: column;
+}
+
+.tier-row-plain {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.9375rem;
+}
+
+.tier-field-label {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.tier-field-val {
+  color: var(--navy);
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Four Numbered Steps - How It Works Process */
+.matching-steps-container {
+  border-top: 1px solid var(--border-light);
+  margin-top: 3.5rem;
+  padding-top: 3rem;
+  scroll-margin-top: 80px;
+}
+
+.steps-header {
+  margin-bottom: 2.25rem;
+  max-width: 680px;
+}
+
+.steps-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.375rem;
+  letter-spacing: normal;
+}
+
+.steps-subtext {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.matching-steps-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5rem;
+}
+
+.step-item-plain {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-num-serif {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+  letter-spacing: normal;
+}
+
+.step-title-plain {
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.25rem;
+}
+
+.step-desc-plain {
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   3. Localities Section
+   Side-by-side: Text details on left, smaller 3:2 photo on right.
+   ========================================================================== */
+
+.locality-tabs-plain {
+  display: flex;
+  gap: 2rem;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+
+.locality-tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.5rem 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.locality-tab-btn:hover {
+  color: var(--navy);
+}
+
+.locality-tab-btn.active {
+  color: var(--navy);
+  border-bottom-color: var(--navy);
+  font-weight: 600;
+}
+
+.locality-split-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.locality-info-side {
+  display: flex;
+  flex-direction: column;
+}
+
+.locality-headline-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.locality-plain-title {
+  font-size: 1.5rem; /* 24px subheading */
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: normal;
+}
+
+.locality-plain-price {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.locality-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.locality-detail-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.locality-col-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-subtle);
+  margin-bottom: 0.25rem;
+}
+
+.locality-col-text {
+  font-size: 1.0625rem; /* 16-17px */
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.locality-photo-side {
+  width: 100%;
+}
+
+.locality-photo-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--surface-subtle);
+}
+
+.locality-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   4. Owners Section
+   Listing photo on the right of the navy block. No "verified" wording.
+   ========================================================================== */
+
+.owners-card {
+  background-color: var(--navy);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 2.75rem;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.owners-card .section-eyebrow {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.owners-card .section-title {
+  color: #ffffff;
+  font-size: clamp(1.875rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  letter-spacing: normal;
+}
+
+.owners-desc {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 1.25rem;
+}
+
+.owners-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-bottom: 1.5rem;
+}
+
+.owners-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.check-dot {
+  color: var(--accent-soft);
+  font-weight: 600;
+}
+
+.owners-cta-btn {
+  background-color: #ffffff;
+  color: var(--navy);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  width: fit-content;
+  transition: opacity 0.15s ease;
+}
+
+.owners-cta-btn:hover {
+  opacity: 0.92;
+}
+
+.owner-photo-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--navy-soft);
+}
+
+.owner-listing-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   5. Consent Section (Directly Above FAQ)
+   3 plain text blocks, airy hairlines.
+   ========================================================================== */
+
+.consent-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+}
+
+.consent-block-plain {
+  border-top: 1px solid var(--border-light);
+  padding-top: 1.25rem;
+}
+
+.consent-block-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.375rem;
+}
+
+.consent-block-desc {
+  font-size: 1rem; /* 16px text */
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   6. FAQ Section
+   16-17px question text, tighter row padding.
+   ========================================================================== */
+
+.faq-container-full {
+  width: 100%;
+}
+
+.faq-list-hairline {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-light);
+}
+
+.faq-row-hairline {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.faq-question-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 0;
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--navy);
+  cursor: pointer;
+  gap: 1rem;
+}
+
+.faq-question-btn:hover {
+  color: var(--navy-soft);
+}
+
+.faq-chevron {
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  color: var(--text-subtle);
+}
+
+.faq-chevron.open {
+  transform: rotate(180deg);
+  color: var(--navy);
+}
+
+.faq-answer-hairline {
+  padding-bottom: 1.15rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .matching-tiers-columns,
+  .locality-split-grid,
+  .owners-card {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .matching-tier-col:first-child {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    padding-right: 0;
+    padding-bottom: 2rem;
+  }
+
+  .matching-steps-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .consent-row {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .landing-section {
+    padding: 3rem 0;
+  }
+
+  .header-nav,
+  .header-actions {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .hero-form-fields,
+  .preview-cards-row {
+    grid-template-columns: 1fr;
+  }
+
+  .matching-steps-row {
+    grid-template-columns: 1fr;
+  }
+
+}

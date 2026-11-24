@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #172541;
+  --navy-deep: #0D1628;
+  --navy-soft: #2B3D5E;
+  --ivory: #FAF9F5;
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F1EA;
+  --border: #E2DDD2;
+  --border-light: #ECE8DE;
+  --border-focus: #172541;
+  --text: #191D24;
+  --text-muted: #475569; /* Slate secondary text, not light gray */
+  --text-subtle: #64748B;
+  --accent: #2D6B59;
+  --accent-soft: #E9F2EE;
+
+  --font-display: var(--font-serif), "Source Serif 4", Georgia, serif;
+  --font-body: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-sm: 4px; /* Exact 4px radius for all photos and buttons */
+  --radius-md: 6px;
+  --radius-full: 9999px;
+
+  /* Global Container max-width 1100-1200px */
+  --site-max-width: 1140px;
+  --site-padding: clamp(1.25rem, 4.5vw, 2.5rem);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem; /* 16-17px body */
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* Master Rule: Headings use Source Serif 4 at weight 600, letter-spacing normal */
+h1, h2, h3, h4, h5, h6,
+.font-display,
+.heading-display {
+  font-family: var(--font-display);
+  text-align: left;
+  color: var(--navy);
+  font-weight: 600;
+  letter-spacing: normal; /* Normal tracking, no negative tracking */
+}
+
+/* Master Container */
+.site-container {
+  width: 100%;
+  max-width: var(--site-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--site-padding);
+  padding-right: var(--site-padding);
+}
+
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
