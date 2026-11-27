@@ -8,7 +8,7 @@
  * backend Set-Cookie header are recommended for XSS mitigation.
  */
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
 
 export function isApiMode(): boolean {
   if (typeof window === "undefined") return false;
@@ -575,7 +575,7 @@ export function fileToBase64(file: File): Promise<string> {
 // Reports
 // ---------------------------------------------------------------------------
 export const apiCreateReport = (body: {
-  target_type: "property" | "user";
+  target_type: "property" | "user" | "review" | "review_response";
   target_id: string;
   category: string;
   details?: string;

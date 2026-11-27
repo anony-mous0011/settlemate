@@ -204,6 +204,7 @@ class PropertyResponse(BaseModel):
     verification_status: str = "draft"
     moderation_status: str = "visible"
     moderation_reason: Optional[str] = None
+    locality_id: Optional[str] = None
     # Public, accurate verification summary (only checks that actually passed)
     verification: Optional[Dict[str, Any]] = None
     created_at: datetime

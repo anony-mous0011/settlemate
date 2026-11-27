@@ -8,6 +8,7 @@ import { useAuthGuard } from "@/lib/useAuthGuard";
 import { getCurrentUser, logout, loginUser, getUserDetailedProfile, UserSession } from "@/lib/auth";
 import { getIncomingPendingRequests, syncConnectionsFromApi, CONNECTIONS_CHANGED_EVENT } from "@/lib/connections";
 import { isApiMode } from "@/lib/api";
+import PortalNav from "@/components/layout/PortalNav";
 import "./tenant-layout.css";
 
 const TENANT_NAV_ITEMS = [
@@ -17,6 +18,8 @@ const TENANT_NAV_ITEMS = [
   { label: "Connections", href: "/connections" },
   { label: "Messages", href: "/messages" },
   { label: "My Move", href: "/my-move" },
+  { label: "My Rental", href: "/my-rental" },
+  { label: "Paperwork", href: "/paperwork" },
   { label: "Verify ID", href: "/verification" },
 ];
 
@@ -133,60 +136,29 @@ export default function TenantLayout({
               )}
             </Link>
 
-            <nav className="tenant-nav" aria-label="Navigation">
-              {navItems.map((item) => {
-                const isActive = pathname === item.href;
-                const hasBadge = !isOwner && item.label === "Connections" && pendingRequestsCount > 0;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`tenant-nav-link ${isActive ? "active" : ""}`}
-                  >
-                    {item.label}
-                    {hasBadge && (
-                      <span className="tenant-nav-badge" aria-label={`${pendingRequestsCount} pending requests`}>
-                        {pendingRequestsCount}
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="tenant-user-area">
-              <Link href={profileHref} className="tenant-user-profile" title={isOwner ? "View owner profile" : (profileComplete ? "View your profile" : "Profile incomplete — click to fill your details")}>
-                <div className="profile-avatar-wrap">
+            <PortalNav
+              items={navItems.map((item) => ({
+                ...item,
+                badge: !isOwner && item.label === "Connections" ? pendingRequestsCount : undefined,
+              }))}
+              primary={5}
+              pathname={pathname}
+              profileHref={profileHref}
+              displayName={displayName}
+              subtitle={isOwner ? "View profile" : profileComplete ? "View your profile" : "Finish your profile"}
+              onLogout={handleLogout}
+              avatar={
+                <span className="profile-avatar-wrap">
                   {userPhoto ? (
-                    <img
-                      src={userPhoto}
-                      alt={displayName}
-                      className="tenant-avatar"
-                      style={{
-                        width: "32px",
-                        height: "32px",
-                        borderRadius: "50%",
-                        objectFit: "cover",
-                        display: "block",
-                        padding: 0,
-                      }}
-                    />
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={userPhoto} alt="" className="tenant-avatar" style={{ width: 32, height: 32, borderRadius: "50%", objectFit: "cover", padding: 0 }} />
                   ) : (
-                    <div className="tenant-avatar">{userInitials || "SM"}</div>
+                    <span className="tenant-avatar">{userInitials || "SM"}</span>
                   )}
                   {!isOwner && !profileComplete && <span className="profile-blinking-dot" aria-label="Profile incomplete" />}
-                </div>
-                <span className="tenant-user-name">{displayName}</span>
-              </Link>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="tenant-logout-btn"
-                title="Log out of SettleMate"
-              >
-                Log out
-              </button>
-            </div>
+                </span>
+              }
+            />
           </div>
         </div>
       </header>

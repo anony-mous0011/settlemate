@@ -21,3 +21,21 @@ from app.api.v1.reports import router as reports_router
 api_v1_router.include_router(verification_router)
 api_v1_router.include_router(admin_router)
 api_v1_router.include_router(reports_router)
+
+from app.api.v1.tenancies import router as tenancies_router
+from app.api.v1.reviews import router as reviews_router
+from app.api.v1.admin_rental import router as admin_rental_router
+
+api_v1_router.include_router(tenancies_router)
+api_v1_router.include_router(reviews_router)
+api_v1_router.include_router(admin_rental_router)
+
+from app.api.v1.paperwork import router as paperwork_router
+from app.api.v1.admin_paperwork import router as admin_paperwork_router
+
+api_v1_router.include_router(paperwork_router)
+api_v1_router.include_router(admin_paperwork_router)
+
+from app.api.v1.agreements import router as agreements_router
+
+api_v1_router.include_router(agreements_router)

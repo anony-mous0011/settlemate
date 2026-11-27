@@ -8,6 +8,8 @@ import { useProviderInbox, useRelocatorDemand, summariseDemand } from "@/lib/pro
 import ListingFormModal from "@/components/provider/ListingFormModal";
 import { ListingCard, ListingPreviewModal } from "@/components/provider/ListingCard";
 import EnquiryList from "@/components/provider/EnquiryList";
+import { MarkRentedDialog } from "@/components/rental/RentalUI";
+import { partnerOf } from "@/lib/providerInbox";
 
 type Role = "owner" | "broker";
 
@@ -32,13 +34,14 @@ export default function ProviderDashboard({ role }: { role: Role }) {
   const [user, setUser] = useState<UserSession | null>(null);
   useEffect(() => setUser(getCurrentUser()), []);
 
-  const { listings, loading, error, create, update, remove } = useProviderListings(user);
+  const { listings, loading, error, create, update, remove, refresh } = useProviderListings(user);
   const { enquiries, connected, sent, accept, decline } = useProviderInbox(user);
   const { relocators } = useRelocatorDemand(user);
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<ProviderListing | null>(null);
   const [preview, setPreview] = useState<ProviderListing | null>(null);
+  const [rentFor, setRentFor] = useState<ProviderListing | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [actionError, setActionError] = useState("");
 
@@ -158,6 +161,7 @@ export default function ProviderDashboard({ role }: { role: Role }) {
                   onEdit={() => { setEditing(l); setFormOpen(true); }}
                   onToggleStatus={() => runAction(l.id, () => update(l.id, { status: l.status === "Active" ? "Occupied" : "Active" }))}
                   onDelete={() => handleDelete(l)}
+                  onMarkRented={() => setRentFor(l)}
                 />
               ))}
             </div>
@@ -237,6 +241,14 @@ export default function ProviderDashboard({ role }: { role: Role }) {
         />
       )}
       {preview && <ListingPreviewModal listing={preview} onClose={() => setPreview(null)} />}
+      {rentFor && (
+        <MarkRentedDialog
+          listing={rentFor}
+          candidates={connected.map((c) => partnerOf(c, user)).filter((p) => (p.role || "relocator") === "relocator").map((p) => ({ id: p.id, name: p.name }))}
+          onClose={() => setRentFor(null)}
+          onDone={refresh}
+        />
+      )}
     </div>
   );
 }

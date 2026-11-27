@@ -8,6 +8,8 @@ export const DELHI_CORRIDORS = [
 
 export interface LocalityDetails {
   name: string;
+  /** slug of the matching backend locality (for tenant locality reviews) */
+  slug: string;
   rent: string;
   transit: string;
   vibe: string;
@@ -23,6 +25,7 @@ export interface LocalityDetails {
 export const LOCALITY_DATA: Record<string, LocalityDetails> = {
   "Old Rajinder Nagar": {
     name: "Old Rajinder Nagar",
+    slug: "old-rajinder-nagar",
     rent: "₹8,000 – 16,000 / person",
     transit: "Blue Line Metro (Karol Bagh & Rajendra Place within 500m)",
     vibe: "Academic coaching hub with 24/7 libraries and study cafes",
@@ -36,6 +39,7 @@ export const LOCALITY_DATA: Record<string, LocalityDetails> = {
   },
   "Gurugram Cyber City": {
     name: "Gurugram Cyber City",
+    slug: "gurugram",
     rent: "₹14,000 – 28,000 / person",
     transit: "Rapid Metro & Yellow Line; direct NH-48 & Golf Course Road access",
     vibe: "High-rise condominiums and tech parks near DLF CyberHub",
@@ -49,6 +53,7 @@ export const LOCALITY_DATA: Record<string, LocalityDetails> = {
   },
   "Hauz Khas": {
     name: "Hauz Khas",
+    slug: "hauz-khas",
     rent: "₹12,000 – 22,000 / person",
     transit: "Yellow & Magenta Line interchange at Hauz Khas station",
     vibe: "Green parks, creative studios, and university student community",
@@ -62,6 +67,7 @@ export const LOCALITY_DATA: Record<string, LocalityDetails> = {
   },
   "Noida Sector 62": {
     name: "Noida Sector 62",
+    slug: "noida-sector-62",
     rent: "₹7,500 – 14,000 / person",
     transit: "Blue Line Metro (Noida Electronic City & Sector 62)",
     vibe: "Organized institutional sectors, tech campuses, and open roads",

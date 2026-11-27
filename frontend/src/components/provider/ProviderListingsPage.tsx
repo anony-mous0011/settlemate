@@ -5,6 +5,8 @@ import { getCurrentUser, UserSession } from "@/lib/auth";
 import { useProviderListings, ProviderListing } from "@/lib/listings";
 import ListingFormModal from "@/components/provider/ListingFormModal";
 import { ListingCard, ListingPreviewModal } from "@/components/provider/ListingCard";
+import { MarkRentedDialog } from "@/components/rental/RentalUI";
+import { useProviderInbox, partnerOf } from "@/lib/providerInbox";
 
 const FILTERS = ["All", "Active", "Occupied"] as const;
 
@@ -12,13 +14,15 @@ export default function ProviderListingsPage({ role }: { role: "owner" | "broker
   const label = role === "broker" ? "Verified Broker" : "Direct Owner";
   const [user, setUser] = useState<UserSession | null>(null);
   useEffect(() => setUser(getCurrentUser()), []);
-  const { listings, loading, error, create, update, remove } = useProviderListings(user);
+  const { listings, loading, error, create, update, remove, refresh } = useProviderListings(user);
+  const { connected } = useProviderInbox(user, 0);
 
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [search, setSearch] = useState("");
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<ProviderListing | null>(null);
   const [preview, setPreview] = useState<ProviderListing | null>(null);
+  const [rentFor, setRentFor] = useState<ProviderListing | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [actionError, setActionError] = useState("");
 
@@ -117,6 +121,7 @@ export default function ProviderListingsPage({ role }: { role: "owner" | "broker
               onPreview={() => setPreview(l)}
               onEdit={() => { setEditing(l); setFormOpen(true); }}
               onToggleStatus={() => runAction(l.id, () => update(l.id, { status: l.status === "Active" ? "Occupied" : "Active" }))}
+              onMarkRented={() => setRentFor(l)}
               onDelete={() => {
                 if (window.confirm(`Delete "${l.title}"? Relocators will no longer see it. Existing chats are kept.`)) {
                   runAction(l.id, () => remove(l.id));
@@ -136,6 +141,14 @@ export default function ProviderListingsPage({ role }: { role: "owner" | "broker
         />
       )}
       {preview && <ListingPreviewModal listing={preview} onClose={() => setPreview(null)} />}
+      {rentFor && user && (
+        <MarkRentedDialog
+          listing={rentFor}
+          candidates={connected.map((c) => partnerOf(c, user)).filter((p) => (p.role || "relocator") === "relocator").map((p) => ({ id: p.id, name: p.name }))}
+          onClose={() => setRentFor(null)}
+          onDone={refresh}
+        />
+      )}
     </div>
   );
 }

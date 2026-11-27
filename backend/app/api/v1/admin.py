@@ -523,6 +523,15 @@ def report_row(db: Session, r: Report) -> dict:
     if r.target_type == "property":
         p = db.query(Property).filter(Property.id == r.target_id).first()
         target_label = p.title if p else "(deleted listing)"
+    elif r.target_type in ("review", "review_response"):
+        from app.models.rental import Review, ReviewResponse
+        if r.target_type == "review_response":
+            resp = db.query(ReviewResponse).filter(ReviewResponse.id == r.target_id).first()
+            rev = resp.review if resp else None
+            target_label = f"Response to a {rev.subject_type} review" if rev else "(deleted response)"
+        else:
+            rev = db.query(Review).filter(Review.id == r.target_id).first()
+            target_label = f"{rev.subject_type.capitalize()} review: “{rev.body[:60]}…”" if rev else "(deleted review)"
     else:
         u = db.query(User).filter(User.id == r.target_id).first()
         target_label = f"{u.name} ({u.role})" if u else "(deleted user)"

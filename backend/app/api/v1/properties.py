@@ -8,6 +8,8 @@ from app.core.security import get_current_user
 from app.models.models import Property, User, Connection
 from app.models.verification import VerificationRequest
 from app.services.verification import public_verification
+from app.services.rental import assign_locality
+from app.models.rental import Tenancy
 from app.schemas.schemas import PropertyResponse, PropertyCreate, PropertyUpdate
 
 router = APIRouter(prefix="/properties", tags=["properties"])
@@ -104,6 +106,7 @@ def create_property(req: PropertyCreate, user: User = Depends(require_provider),
         owner_name=user.name,
         owner_type=OWNER_TYPE[user.role],
     )
+    assign_locality(db, prop)
     db.add(prop)
     db.commit()
     db.refresh(prop)
@@ -122,6 +125,8 @@ def update_property(
             value = [p for p in (value or []) if p]
             prop.image_src = value[0] if value else prop.image_src
         setattr(prop, key, value)
+    if address_changed:
+        assign_locality(db, prop)
     # A material change (the address) invalidates an earlier review: send it back to the queue.
     if address_changed and prop.verification_status not in ("draft", "rejected", "more_info_required"):
         latest = (
@@ -148,6 +153,13 @@ def update_property(
 @router.delete("/{prop_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_property(prop_id: str, user: User = Depends(require_provider), db: Session = Depends(get_db)):
     prop = _owned(db, prop_id, user)
+    # Listings with tenancy history can't be deleted: that would erase tenants' reviews.
+    if db.query(Tenancy).filter(Tenancy.property_id == prop.id, Tenancy.status != "cancelled").first():
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "This listing has tenancy records, so it can't be deleted (tenants' reviews depend on it). "
+            "Mark it Occupied to hide it from relocators instead.",
+        )
     # Keep enquiry connections (and their chats) but detach them from the deleted listing
     db.query(Connection).filter(Connection.property_id == prop.id).update({Connection.property_id: None})
     db.delete(prop)

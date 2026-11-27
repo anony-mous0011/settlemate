@@ -23,11 +23,13 @@ interface CardProps {
   onPreview: () => void;
   onEdit: () => void;
   onToggleStatus?: () => void;
+  /** Record which connected relocator(s) rent this listing (tenancy) */
+  onMarkRented?: () => void;
   onDelete?: () => void;
   busy?: boolean;
 }
 
-export function ListingCard({ listing: prop, badge, onPreview, onEdit, onToggleStatus, onDelete, busy, verifyHref }: CardProps) {
+export function ListingCard({ listing: prop, badge, onPreview, onEdit, onToggleStatus, onMarkRented, onDelete, busy, verifyHref }: CardProps) {
   const photos = prop.photos.length > 0 ? prop.photos : [DEFAULT_LISTING_PHOTO];
   const occupied = prop.status === "Occupied";
   return (
@@ -110,6 +112,11 @@ export function ListingCard({ listing: prop, badge, onPreview, onEdit, onToggleS
             <button onClick={onPreview} className="owner-btn-secondary" style={{ padding: "0.4rem 0.85rem", fontSize: "0.8125rem" }}>
               Preview
             </button>
+            {onMarkRented && (
+              <button onClick={onMarkRented} disabled={busy} className="owner-btn-secondary" style={{ padding: "0.4rem 0.85rem", fontSize: "0.8125rem" }}>
+                Mark as rented…
+              </button>
+            )}
             {onToggleStatus && (
               <button onClick={onToggleStatus} disabled={busy} className="owner-btn-secondary" style={{ padding: "0.4rem 0.85rem", fontSize: "0.8125rem" }}>
                 {occupied ? "Mark Active" : "Mark Occupied"}

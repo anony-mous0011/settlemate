@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuthGuard } from "@/lib/useAuthGuard";
 import { getCurrentUser, logout, getUserDetailedProfile, UserSession } from "@/lib/auth";
+import PortalNav from "@/components/layout/PortalNav";
 import "./owner-layout.css";
 import "@/components/provider/provider-portal.css";
 
@@ -15,6 +16,8 @@ const OWNER_NAV = [
   { label: "Enquiries", href: "/owner/enquiries" },
   { label: "Relocator Demand", href: "/owner/people" },
   { label: "Messages", href: "/owner/messages" },
+  { label: "Rentals", href: "/owner/rentals" },
+  { label: "Paperwork", href: "/owner/paperwork" },
   { label: "Verification", href: "/owner/verification" },
 ];
 
@@ -65,7 +68,7 @@ export default function OwnerLayout({
       {/* Top Navbar */}
       <header className="owner-header" role="banner">
         <div className="site-container">
-          <div className="owner-header-inner">
+          <div className="owner-header-inner pn-host">
             <Link href="/owner/dashboard" className="owner-brand" aria-label="SettleMate Owner Portal">
               <Image
                 src="/logo -bg.png"
@@ -81,51 +84,21 @@ export default function OwnerLayout({
               <span className="owner-role-badge">Owner Portal</span>
             </Link>
 
-            <nav className="owner-nav" aria-label="Owner navigation">
-              {OWNER_NAV.map((item) => {
-                const isActive = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`owner-nav-link ${isActive ? "active" : ""}`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="owner-user-area">
-              <div className="owner-user-profile">
-                {userPhoto ? (
-                  <img
-                    src={userPhoto}
-                    alt={displayName}
-                    className="owner-avatar"
-                    style={{
-                      width: "32px",
-                      height: "32px",
-                      borderRadius: "50%",
-                      objectFit: "cover",
-                      display: "block",
-                      padding: 0,
-                    }}
-                  />
+              <PortalNav
+                items={OWNER_NAV}
+                primary={5}
+                pathname={pathname}
+                displayName={displayName}
+                subtitle="Owner portal"
+                onLogout={handleLogout}
+                ariaLabel="Owner navigation"
+                avatar={userPhoto ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={userPhoto} alt="" className="owner-avatar" style={{ width: 32, height: 32, borderRadius: "50%", objectFit: "cover", padding: 0 }} />
                 ) : (
-                  <div className="owner-avatar">{userInitials || "RS"}</div>
+                  <div className="owner-avatar">{userInitials || "SM"}</div>
                 )}
-                <span className="owner-user-name">{displayName}</span>
-              </div>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="owner-logout-btn"
-                title="Log out of SettleMate"
-              >
-                Log out
-              </button>
-            </div>
+              />
           </div>
         </div>
       </header>

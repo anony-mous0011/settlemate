@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuthGuard } from "@/lib/useAuthGuard";
 import { getCurrentUser, logout, getUserDetailedProfile, UserSession } from "@/lib/auth";
+import PortalNav from "@/components/layout/PortalNav";
 import "@/components/provider/provider-portal.css";
 import "./broker-layout.css";
 
@@ -15,6 +16,8 @@ const BROKER_NAV = [
   { label: "Enquiries", href: "/broker/enquiries" },
   { label: "Relocator Demand", href: "/broker/people" },
   { label: "Messages", href: "/broker/messages" },
+  { label: "Rentals", href: "/broker/rentals" },
+  { label: "Paperwork", href: "/broker/paperwork" },
   { label: "Verification", href: "/broker/verification" },
 ];
 
@@ -70,7 +73,7 @@ export default function BrokerLayout({
       {/* Top Navbar */}
       <header className="owner-header" role="banner">
         <div className="site-container">
-          <div className="owner-header-inner">
+          <div className="owner-header-inner pn-host">
             <Link href="/broker/dashboard" className="owner-brand" aria-label="SettleMate Broker Portal">
               <Image
                 src="/logo -bg.png"
@@ -86,49 +89,22 @@ export default function BrokerLayout({
               <span className="broker-role-badge">Broker Portal</span>
             </Link>
 
-            <nav className="owner-nav" aria-label="Broker navigation">
-              {BROKER_NAV.map((item) => {
-                const isActive = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`owner-nav-link ${isActive ? "active" : ""}`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="owner-user-area">
-              <Link href="/broker/profile" className="owner-user-profile" style={{ textDecoration: "none" }}>
-                {userPhoto ? (
-                  <img
-                    src={userPhoto}
-                    alt={displayName}
-                    className="owner-avatar"
-                    style={{
-                      width: "32px",
-                      height: "32px",
-                      borderRadius: "50%",
-                      objectFit: "cover",
-                    }}
-                  />
+              <PortalNav
+                items={BROKER_NAV}
+                primary={5}
+                pathname={pathname}
+                profileHref="/broker/profile"
+                displayName={displayName}
+                subtitle="Broker portal"
+                onLogout={handleLogout}
+                ariaLabel="Broker navigation"
+                avatar={userPhoto ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={userPhoto} alt="" className="owner-avatar" style={{ width: 32, height: 32, borderRadius: "50%", objectFit: "cover", padding: 0 }} />
                 ) : (
-                  <div className="owner-avatar">{userInitials}</div>
+                  <div className="owner-avatar">{userInitials || "SM"}</div>
                 )}
-                <span className="owner-user-name">{displayName}</span>
-              </Link>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="owner-logout-btn"
-                aria-label="Log out of broker portal"
-              >
-                Log out
-              </button>
-            </div>
+              />
           </div>
         </div>
       </header>

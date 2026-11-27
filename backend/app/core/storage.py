@@ -119,3 +119,65 @@ def secure_file_headers(filename: str) -> dict:
         "X-Content-Type-Options": "nosniff",
         "Content-Security-Policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox",
     }
+
+
+# ---- Review photos (public only after moderation) ----
+REVIEW_PHOTO_DIR = PRIVATE_ROOT / "review_photos"
+MAX_REVIEW_PHOTOS = 3
+
+
+def save_review_photo(review_id: str, data: bytes, ext: str):
+    """Store a moderated-later review photo. Returns (stored_name, sha256)."""
+    folder = (REVIEW_PHOTO_DIR / review_id).resolve()
+    if PRIVATE_ROOT not in folder.parents:
+        _bad("Invalid storage location.")
+    folder.mkdir(parents=True, exist_ok=True)
+    stored_name = f"{uuid.uuid4().hex}.{ext}"
+    (folder / stored_name).write_bytes(data)
+    return stored_name, hashlib.sha256(data).hexdigest()
+
+
+def review_photo_path(review_id: str, stored_name: str) -> Path:
+    path = (REVIEW_PHOTO_DIR / review_id / stored_name).resolve()
+    if PRIVATE_ROOT not in path.parents or not path.is_file():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Photo not found")
+    return path
+
+
+def delete_review_photo_file(review_id: str, stored_name: str) -> None:
+    try:
+        path = (REVIEW_PHOTO_DIR / review_id / stored_name).resolve()
+        if PRIVATE_ROOT in path.parents and path.is_file():
+            path.unlink()
+    except OSError:
+        pass
+
+
+# ---- Rent agreements (AI review / tenancy evidence). Deleted automatically after a short retention period. ----
+AGREEMENT_DIR = PRIVATE_ROOT / "agreements"
+
+
+def save_agreement_file(user_id: str, data: bytes, ext: str):
+    folder = (AGREEMENT_DIR / user_id).resolve()
+    if PRIVATE_ROOT not in folder.parents:
+        _bad("Invalid storage location.")
+    folder.mkdir(parents=True, exist_ok=True)
+    stored_name = f"{uuid.uuid4().hex}.{ext}"
+    (folder / stored_name).write_bytes(data)
+    return stored_name, hashlib.sha256(data).hexdigest()
+
+
+def agreement_path(user_id: str, stored_name: str) -> Path:
+    path = (AGREEMENT_DIR / user_id / stored_name).resolve()
+    if PRIVATE_ROOT not in path.parents or not path.is_file():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="File not found")
+    return path
+
+
+def delete_agreement_file(user_id: str, stored_name: str) -> None:
+    try:
+        path = (AGREEMENT_DIR / user_id / stored_name).resolve()
+        if PRIVATE_ROOT in path.parents and path.is_file():
+            path.unlink()
+    except OSError:
+        pass

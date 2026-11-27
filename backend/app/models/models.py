@@ -129,6 +129,8 @@ class Property(Base):
     verification_status = Column(String(30), default="draft", nullable=False)
     moderation_status = Column(String(20), default="visible", nullable=False)  # visible, suspended
     moderation_reason = Column(Text, nullable=True)
+    # Canonical area (free-text `location` is mapped to it); used for locality reviews
+    locality_id = Column(String(36), nullable=True, index=True)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
 
     owner = relationship("User", foreign_keys=[owner_id])

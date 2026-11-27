@@ -12,6 +12,8 @@ import {
 } from "@/lib/connections";
 import { isApiMode, apiGetProperties, ApiProperty, PublicVerification } from "@/lib/api";
 import { TrustLabels, VerificationDetails, ReportListingDialog } from "@/components/verification/ListingTrust";
+import PlaceReviewExtras from "@/components/rental/PlaceReviewExtras";
+import { apiReviewSummaries, ReviewSummary } from "@/lib/rental";
 
 interface Place {
   id: string;
@@ -220,6 +222,7 @@ export default function PlacesPage() {
   const [enquiryError, setEnquiryError] = useState<Record<string, string>>({});
   const [loadingPlaces, setLoadingPlaces] = useState(false);
   const [detailsFor, setDetailsFor] = useState<Place | null>(null);
+  const [summaries, setSummaries] = useState<Record<string, ReviewSummary>>({});
   const [reportFor, setReportFor] = useState<Place | null>(null);
 
   // Which owners/brokers this relocator already has a connection with
@@ -242,7 +245,11 @@ export default function PlacesPage() {
       setPlaces([]);
       setLoadingPlaces(true);
       apiGetProperties()
-        .then((res) => setPlaces(res.data ? res.data.map(apiToPlace) : []))
+        .then((res) => {
+          const list = res.data ? res.data.map(apiToPlace) : [];
+          setPlaces(list);
+          if (list.length) apiReviewSummaries(list.map((p) => p.id)).then((r) => r.data && setSummaries(r.data));
+        })
         .finally(() => setLoadingPlaces(false));
       syncConnectionsFromApi().then(refreshOwnerStatus).catch(() => {});
       window.addEventListener(CONNECTIONS_CHANGED_EVENT, refreshOwnerStatus);
@@ -508,6 +515,15 @@ export default function PlacesPage() {
                   {isApiMode() && (
                     <div style={{ margin: "0.35rem 0 0.4rem", display: "flex", flexDirection: "column", gap: "0.3rem" }}>
                       <TrustLabels verification={place.verification} />
+                      <PlaceReviewExtras
+                        propertyId={place.id}
+                        title={place.title}
+                        ownerId={place.ownerId}
+                        ownerType={place.ownerType}
+                        summary={summaries[place.id]}
+                        connected={Boolean(place.ownerId && ownerStatus[place.ownerId] === "connected")}
+                        canRecordTenancy={getCurrentUser()?.role === "relocator"}
+                      />
                       <div style={{ display: "flex", gap: "0.85rem" }}>
                         <button type="button" onClick={() => setDetailsFor(place)}
                           style={{ background: "none", border: "none", padding: 0, fontSize: "0.72rem", color: "var(--navy, #172541)", textDecoration: "underline", cursor: "pointer" }}>

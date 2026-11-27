@@ -211,3 +211,44 @@ python create_admin.py you@example.com "Your Name"
 cd backend
 python tests/test_verification_admin.py
 ```
+
+---
+
+## Rental Trust — Phase 1 (tenancies & reviews)
+
+Plan and rules: [docs/RENTAL_TRUST_PLAN.md](docs/RENTAL_TRUST_PLAN.md).
+
+- **Record a tenancy:** owner/broker → Listings → *Mark as rented…* (choose connected relocators), or relocator → Places → *I rent this flat*. The other side confirms under **Rentals** (owner/broker) or **My Rental** (relocator). Once confirmed, the listing becomes Occupied.
+- **Reviews:** after move-out, or 3 months into the tenancy, a confirmed tenant can review the flat, the area, and the owner or broker (one review each per tenancy, anonymous by default, editable for 14 days).
+- **Responses & disputes:** owners/brokers reply publicly or dispute under **Rentals → Feedback**. They can't delete reviews.
+- **Moderation:** reviews with phone numbers/emails or from accounts under 7 days old wait for an admin in **Admin → Rental Trust**. Every decision needs a reason and is audit-logged.
+- No score is ever shown for a person (owner/broker), only for flats and areas.
+- **Review photos:** up to 3 JPG/PNG photos per review (5 MB each, location data stripped). They're stored privately and appear publicly only after an admin approves them under **Admin → Rental Trust → Photos to check**.
+- **Phone menu:** below 1240px wide, the relocator top menu collapses into a ☰ button.
+
+Tests (throwaway database copy):
+```bash
+cd backend
+python tests/test_rental_trust.py
+```
+
+## Paperwork guide — Phase 2 (no AI)
+
+A guide to rental paperwork (agreements, deposits, registration, police verification) for tenants, owners and brokers: **Paperwork** in each portal's menu.
+
+- **No AI, no API key, nothing made up.** Answers come only from the admin-curated library: approved answers that cite an approved source, and passages quoted word for word from approved official sources (SQLite FTS5 search, which is built into SQLite). If nothing matches, the user sees "We couldn't verify this" instead of a guess.
+- **Every answer shows its source:** title, link, section, department, region, and the date the team last checked it. Every page carries a not-legal-advice notice. Questions aren't stored.
+- **Admin → Paperwork library:**
+  - Add an official source (https link required) and paste its text. Lines like `## Section 11 - Security deposit` become citable sections.
+  - Send each source for review, then approve it. Changing an approved source's text sends it back to draft.
+  - Write plain-language answers that cite a source. Any quote must appear word for word in that source.
+  - Build per-state checklists for tenants, owners and brokers.
+  - Marking a source outdated hides everything that rests on it. Every step needs a reason and is audit-logged.
+- **Checklists:** users start a personal copy, or one shared with everyone on a tenancy (tenant, owner or broker). Shared checklists show who ticked what.
+- **The library starts empty on purpose.** The team must add and check the official sources before the guide answers anything.
+
+Tests (throwaway database copy):
+```bash
+cd backend
+python tests/test_paperwork_photos.py
+```

@@ -29,6 +29,11 @@ export const STATUS_LABELS: Record<string, string> = {
   not_applicable: "Not applicable",
   pending: "Pending",
   accepted: "Accepted",
+  outdated: "Outdated",
+  retired: "Retired",
+  published: "Published",
+  hidden: "Hidden",
+  removed: "Removed",
 };
 
 export const DOC_TYPE_LABELS: Record<string, string> = {
@@ -55,6 +60,10 @@ export const REPORT_CATEGORY_LABELS: Record<string, string> = {
   scam_or_fraud: "Scam or fraud",
   already_rented: "Already rented",
   harassment: "Harassment",
+  fake_review: "Fake review",
+  personal_info: "Personal info in review",
+  abusive: "Abusive content",
+  dispute: "Dispute by owner/broker",
   other: "Other",
 };
 
@@ -63,7 +72,7 @@ const TONE: Record<string, Tone> = {
   approved: "success", verified: "success", passed: "success", accepted: "success", resolved: "success", active: "success", visible: "success",
   identity_checked: "info", ownership_reviewed: "info", authority_reviewed: "info", pending_review: "info", reviewing: "info", submitted: "info",
   more_info_required: "warn", pending: "warn", open: "warn", not_started: "neutral",
-  rejected: "danger", failed: "danger", suspended: "danger",
+  rejected: "danger", failed: "danger", suspended: "danger", outdated: "warn", retired: "neutral", draft: "neutral",
 };
 
 export function StatusPill({ value }: { value: string }) {

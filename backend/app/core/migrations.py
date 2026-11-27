@@ -30,8 +30,20 @@ NEW_COLUMNS = {
         "verification_status": "VARCHAR(30) NOT NULL DEFAULT 'draft'",
         "moderation_status": "VARCHAR(20) NOT NULL DEFAULT 'visible'",
         "moderation_reason": "TEXT",
+        "locality_id": "VARCHAR(36)",
     },
 }
+
+# Canonical localities: (slug, name, city, state_code, keywords for auto-mapping free-text locations)
+SEED_LOCALITIES = [
+    ("old-rajinder-nagar", "Old Rajinder Nagar", "Delhi", "DL", ["rajinder nagar", "rajendra place"]),
+    ("karol-bagh", "Karol Bagh", "Delhi", "DL", ["karol bagh"]),
+    ("hauz-khas", "Hauz Khas", "Delhi", "DL", ["hauz khas"]),
+    ("mukherjee-nagar", "Mukherjee Nagar", "Delhi", "DL", ["mukherjee nagar"]),
+    ("laxmi-nagar", "Laxmi Nagar", "Delhi", "DL", ["laxmi nagar"]),
+    ("gurugram", "Gurugram", "Gurugram", "HR", ["gurugram", "gurgaon", "cyber city", "golf course road"]),
+    ("noida-sector-62", "Noida Sector 62", "Noida", "UP", ["noida"]),
+]
 
 # Legacy hard-coded ids used by the old demo code -> the real account's email
 LEGACY_ID_ALIASES = {
@@ -131,7 +143,43 @@ def _audit_log_triggers(engine: Engine) -> None:
         ))
 
 
+def _seed_localities_and_map(engine: Engine) -> None:
+    """Create the canonical localities once and map unmapped listings by keyword (admins can fix)."""
+    import json
+    import uuid
+    insp = inspect(engine)
+    if not insp.has_table("localities"):
+        return
+    with engine.begin() as conn:
+        existing = {r[0] for r in conn.execute(text("SELECT slug FROM localities"))}
+        for slug, name, city, state, kws in SEED_LOCALITIES:
+            if slug not in existing:
+                conn.execute(text(
+                    "INSERT INTO localities (id, slug, name, city, state_code, keywords, is_active, created_at) "
+                    "VALUES (:id, :slug, :name, :city, :state, :kw, 1, CURRENT_TIMESTAMP)"
+                ), {"id": str(uuid.uuid4()), "slug": slug, "name": name, "city": city, "state": state,
+                    "kw": json.dumps(kws)})
+        locs = [(r[0], json.loads(r[1] or "[]")) for r in conn.execute(text("SELECT id, keywords FROM localities"))]
+        for pid, loc_text in conn.execute(text("SELECT id, location FROM properties WHERE locality_id IS NULL")).fetchall():
+            lid = match_locality(loc_text, locs)
+            if lid:
+                conn.execute(text("UPDATE properties SET locality_id=:l WHERE id=:p"), {"l": lid, "p": pid})
+
+
+def match_locality(location_text, localities):
+    """Return the id of the first locality whose keyword appears in the free-text location."""
+    low = (location_text or "").lower()
+    for lid, kws in localities:
+        if any(k in low for k in kws):
+            return lid
+    return None
+
+
 def run_migrations(engine: Engine) -> None:
     _add_missing_columns(engine)
     _clean_connections(engine)
     _audit_log_triggers(engine)
+    _seed_localities_and_map(engine)
+    # Paperwork Copilot full-text index (SQLite FTS5, built in; falls back to basic search if missing)
+    from app.services.paperwork import ensure_fts
+    ensure_fts(engine)

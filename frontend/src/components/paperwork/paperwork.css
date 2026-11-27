@@ -1,0 +1,54 @@
+/* Paperwork guide: builds on rental.css (rt-*) */
+.pw-toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+.pw-toolbar .rt-select { min-width: 200px; }
+.pw-ask { display: flex; gap: 0.5rem; }
+.pw-ask .rt-input { flex: 1; min-width: 0; font-size: 0.95rem; padding: 0.7rem 0.85rem; }
+.pw-h2 { font-family: var(--font-display); font-size: 1.15rem; color: var(--navy); margin: 0.4rem 0 0; font-weight: 600; }
+.pw-answer { margin: 0; font-size: 0.9rem; line-height: 1.6; white-space: pre-wrap; }
+.pw-quote { margin: 0; padding: 0.5rem 0.8rem; border-left: 3px solid var(--border); background: var(--ivory); font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+.pw-excerpt { margin: 0; font-size: 0.875rem; line-height: 1.6; white-space: pre-wrap; }
+.pw-excerpt mark { background: #fdf0c4; color: inherit; padding: 0 1px; }
+.pw-cite { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: center; font-size: 0.8rem; border-top: 1px solid var(--border-light); padding-top: 0.55rem; }
+.pw-cite a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.pw-unverified { border-left: 3px solid #d97706; }
+.pw-progress { height: 6px; background: var(--surface-subtle, #f0eee8); border-radius: 3px; overflow: hidden; }
+.pw-progress span { display: block; height: 100%; background: var(--accent); transition: width 0.2s ease; }
+.pw-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pw-items li { border-top: 1px solid var(--border-light); }
+.pw-items li:first-child { border-top: none; }
+.pw-item { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.65rem 0; font-size: 0.9rem; cursor: pointer; }
+.pw-item input { margin-top: 0.2rem; width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+.pw-done { text-decoration: line-through; color: var(--text-muted); }
+.pw-item-src { display: block; font-size: 0.75rem; color: var(--accent); margin-top: 0.15rem; }
+.pw-sources { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 640px) {
+  .pw-ask { flex-direction: column; }
+  .pw-toolbar .rt-select { min-width: 0; width: 100%; }
+  .pw-toolbar > label { flex: 1 1 100%; }
+}
+
+/* ---- AI agreement assistant ---- */
+.ag-terms { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.ag-terms th { text-align: left; font-weight: 600; color: var(--navy); width: 38%; padding: 0.4rem 0.6rem 0.4rem 0; border-top: 1px solid var(--border-light); vertical-align: top; }
+.ag-terms td { padding: 0.4rem 0; border-top: 1px solid var(--border-light); }
+.ag-clause { border-top: 1px solid var(--border-light); padding: 0.7rem 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.ag-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.ag-list { margin: 0; padding-left: 1.1rem; font-size: 0.875rem; line-height: 1.55; display: flex; flex-direction: column; gap: 0.35rem; }
+.ag-chat { display: flex; flex-direction: column; gap: 0.6rem; }
+.ag-msg { display: flex; }
+.ag-user { justify-content: flex-end; }
+.ag-bubble { max-width: 80%; padding: 0.6rem 0.85rem; border-radius: 10px; font-size: 0.875rem; line-height: 1.5; white-space: pre-wrap; }
+.ag-user .ag-bubble { background: var(--navy); color: #fff; border-bottom-right-radius: 3px; }
+.ag-assistant .ag-bubble { background: var(--ivory); border: 1px solid var(--border-light); border-bottom-left-radius: 3px; }
+.ag-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+.ag-draft { width: 100%; min-height: 460px; font-family: "Times New Roman", Georgia, serif; font-size: 0.95rem; line-height: 1.55; }
+.ag-history { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.ag-chip { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; background: #fff; overflow: hidden; }
+.ag-chip button { border: 0; background: none; font: inherit; font-size: 0.8rem; padding: 0.3rem 0.6rem; cursor: pointer; color: var(--navy); }
+.ag-chip button + button { padding-left: 0.2rem; color: var(--text-subtle); }
+.ag-chip.active { border-color: var(--navy); background: var(--surface-subtle, #f3f1ea); }
+@media (max-width: 760px) {
+  .ag-two, .ag-grid { grid-template-columns: minmax(0, 1fr); }
+  .ag-bubble { max-width: 92%; }
+}

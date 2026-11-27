@@ -8,6 +8,9 @@ from app.core.database import Base, engine
 from app.core.migrations import run_migrations
 import app.models.models  # Ensure models are imported before creating tables
 import app.models.verification  # noqa: F401  (verification, audit and report tables)
+import app.models.rental  # noqa: F401  (localities, tenancies, reviews)
+import app.models.paperwork  # noqa: F401  (Paperwork Copilot library)
+import app.models.agreements  # noqa: F401  (AI agreement assistant)
 from app.api.v1 import api_v1_router
 
 def _auto_seed_if_empty() -> None:

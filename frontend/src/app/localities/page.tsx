@@ -1,14 +1,24 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ContentPage } from "@/components/layout/Navbar";
 import { DELHI_CORRIDORS, LOCALITY_DATA } from "@/lib/localities";
+import { ReviewsPanel } from "@/components/rental/RentalUI";
+import { apiLocality } from "@/lib/rental";
 
 export default function LocalitiesPage() {
   const [active, setActive] = useState(DELHI_CORRIDORS[0]);
   const loc = LOCALITY_DATA[active];
+  const [localityId, setLocalityId] = useState<string | null>(null);
+  const [reviewsUnavailable, setReviewsUnavailable] = useState(false);
+
+  useEffect(() => {
+    setLocalityId(null);
+    setReviewsUnavailable(false);
+    apiLocality(loc.slug).then((r) => (r.data ? setLocalityId(r.data.locality.id) : setReviewsUnavailable(true)));
+  }, [loc.slug]);
 
   return (
     <ContentPage
@@ -61,6 +71,19 @@ export default function LocalitiesPage() {
               />
             )}
           </div>
+        )}
+      </section>
+
+      <section className="content-section">
+        <h2 className="content-h2">What tenants say about {loc.name}</h2>
+        <p className="content-prose" style={{ marginBottom: "1rem" }}>
+          Reviews come only from people whose tenancy in this area was confirmed by both them and their owner or broker.
+          Exact addresses are never shown.
+        </p>
+        {localityId ? (
+          <ReviewsPanel subjectType="locality" subjectId={localityId} />
+        ) : (
+          <p style={{ color: "var(--text-muted)" }}>{reviewsUnavailable ? "Tenant reviews aren't available right now." : "Loading reviews…"}</p>
         )}
       </section>
 
