@@ -50,7 +50,7 @@ export default function TenantLayout({
       const session = getCurrentUser();
       setUser(session);
       if (session) {
-        const detailed = getUserDetailedProfile(session.id) || getUserDetailedProfile();
+        const detailed = getUserDetailedProfile(session.id);
         if (detailed?.photoUrl) {
           setUserPhoto(detailed.photoUrl);
         } else {

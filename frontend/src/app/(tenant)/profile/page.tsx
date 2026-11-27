@@ -237,7 +237,7 @@ export default function TenantProfilePage() {
           setAutosaveText("Photo added");
 
           // Persist immediately so topbar and other views update right away
-          const existing = getUserDetailedProfile(user?.id) || getUserDetailedProfile() || { isComplete: false };
+          const existing = getUserDetailedProfile(user?.id) || { isComplete: false };
           saveUserDetailedProfile({
             ...existing,
             photoUrl: newPhoto,
@@ -253,7 +253,7 @@ export default function TenantProfilePage() {
     if (fileInputRef.current) fileInputRef.current.value = "";
     setAutosaveText("Photo removed");
 
-    const existing = getUserDetailedProfile(user?.id) || getUserDetailedProfile() || { isComplete: false };
+    const existing = getUserDetailedProfile(user?.id) || { isComplete: false };
     saveUserDetailedProfile({
       ...existing,
       photoUrl: "",

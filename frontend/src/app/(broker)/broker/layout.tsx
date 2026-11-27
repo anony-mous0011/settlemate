@@ -37,7 +37,7 @@ export default function BrokerLayout({
       const session = getCurrentUser();
       setUser(session);
       if (session) {
-        const detailed = getUserDetailedProfile(session.id) || getUserDetailedProfile();
+        const detailed = getUserDetailedProfile(session.id);
         setUserPhoto(detailed?.photoUrl || null);
       }
     };

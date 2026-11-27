@@ -72,11 +72,8 @@ export function getUserDetailedProfile(userId?: string): DetailedUserProfile | n
   if (typeof window === "undefined") return null;
   try {
     const key = userId ? `${DETAILED_PROFILE_KEY}_${userId}` : DETAILED_PROFILE_KEY;
-    let raw = localStorage.getItem(key);
-    if (!raw && userId) {
-      // Check fallback generic key
-      raw = localStorage.getItem(DETAILED_PROFILE_KEY);
-    }
+    // Never fall back to another account's profile: each user only sees their own photo/details
+    const raw = localStorage.getItem(key);
     if (raw) {
       const parsed = JSON.parse(raw) as DetailedUserProfile;
       // If photoUrl is missing in detailed profile, check registered movers store
@@ -110,7 +107,7 @@ export function saveUserDetailedProfile(profile: DetailedUserProfile, userId?: s
   if (typeof window === "undefined") return;
   const key = userId ? `${DETAILED_PROFILE_KEY}_${userId}` : DETAILED_PROFILE_KEY;
   localStorage.setItem(key, JSON.stringify(profile));
-  localStorage.setItem(DETAILED_PROFILE_KEY, JSON.stringify(profile));
+  if (userId) localStorage.removeItem(DETAILED_PROFILE_KEY); // drop the old shared copy
 
   // Notify listeners (like topbar avatar) that profile/photo has been updated
   try {
